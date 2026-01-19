@@ -1,0 +1,20 @@
+{
+  "files": {
+    "main.css": "/Movies-App/static/css/main.ea49806d.css",
+    "main.js": "/Movies-App/static/js/main.97ade41d.js",
+    "static/media/boxicons.svg": "/Movies-App/static/media/boxicons.045b05bf2dc119267a90.svg",
+    "static/media/footer-bg.jpg": "/Movies-App/static/media/footer-bg.67e95f05e76a8cebf7e2.jpg",
+    "static/media/boxicons.eot": "/Movies-App/static/media/boxicons.092b78589f3f53e60030.eot",
+    "static/media/boxicons.woff": "/Movies-App/static/media/boxicons.0f4528cf3c75a4b361c0.woff",
+    "static/media/boxicons.ttf": "/Movies-App/static/media/boxicons.cbd149c55e2396cb52e7.ttf",
+    "static/media/boxicons.woff2": "/Movies-App/static/media/boxicons.8d765747a5588f36ff61.woff2",
+    "static/media/tmovie.png": "/Movies-App/static/media/tmovie.67797e942e59deb68592.png",
+    "index.html": "/Movies-App/index.html",
+    "main.ea49806d.css.map": "/Movies-App/static/css/main.ea49806d.css.map",
+    "main.97ade41d.js.map": "/Movies-App/static/js/main.97ade41d.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.ea49806d.css",
+    "static/js/main.97ade41d.js"
+  ]
+}
