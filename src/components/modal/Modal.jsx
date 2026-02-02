@@ -1,18 +1,31 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import PropTypes from "prop-types";
 
 import "./modal.scss";
 
-const Modal = (props) => {
-  const [active, setActive] = useState(false);
-
+const Modal = ({ id, active, onClose, children }) => {
   useEffect(() => {
-    setActive(props.active);
-  }, [props.active]);
+    const handleKey = (e) => {
+      if (e.key === "Escape" && active && onClose) onClose();
+    };
+    if (active) document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [active, onClose]);
+
+  const handleOverlayClick = (e) => {
+    if (e.target === e.currentTarget && onClose) onClose();
+  };
 
   return (
-    <div id={props.id} className={`modal ${active ? "active" : ""}`}>
-      {props.children}
+    <div
+      id={id}
+      className={`modal ${active ? "active" : ""}`}
+      onClick={handleOverlayClick}
+      role="dialog"
+      aria-modal={!!active}
+      aria-hidden={!active}
+    >
+      {children}
     </div>
   );
 };
@@ -26,7 +39,6 @@ export const ModalContent = (props) => {
   const contentRef = useRef(null);
 
   const closeModal = () => {
-    contentRef.current.parentNode.classList.remove("active");
     if (props.onClose) props.onClose();
   };
 

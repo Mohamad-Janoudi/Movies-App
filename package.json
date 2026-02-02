@@ -1,7 +1,7 @@
 {
-  "homepage": "http://Mohamad-Janoudi.github.io/Movies-App",
   "name": "third",
   "version": "0.1.0",
+  "homepage": "https://Mohamad-Janoudi.github.io/Movies-App",
   "private": true,
   "dependencies": {
     "@testing-library/jest-dom": "^5.16.5",
@@ -21,6 +21,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "lint:style": "stylelint \"src/**/*.scss\"",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build"
@@ -44,6 +45,9 @@
     ]
   },
   "devDependencies": {
-    "gh-pages": "^5.0.0"
+    "gh-pages": "^5.0.0",
+    "stylelint": "^15.14.0",
+    "stylelint-scss": "^4.4.0",
+    "stylelint-config-standard": "^32.0.0"
   }
 }

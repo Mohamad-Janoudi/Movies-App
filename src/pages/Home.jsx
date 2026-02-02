@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 
 import { OutlineButton } from "../components/button/Button";
@@ -13,7 +12,6 @@ const Home = () => {
     <div>
       <HeroSlide />
       <div className="container">
-
         <div className="section mb-3">
           <div className="section__header mb-2">
             <h2>Trending Movies</h2>
@@ -21,7 +19,7 @@ const Home = () => {
               <OutlineButton className="small">View more</OutlineButton>
             </Link>
           </div>
-          <MovieList category={category.movie} type={movieType.popular} />
+          <MovieList category={category.movie} type={movieType.popular} limit={40} />
         </div>
 
         <div className="section mb-3">
@@ -45,15 +43,14 @@ const Home = () => {
         </div>
 
         <div className="section mb-3">
-        <div className="section__header mb-2">
-          <h2>Top Rated TV</h2>
-          <Link to="/tv">
-            <OutlineButton className="small">View more</OutlineButton>
-          </Link>
+          <div className="section__header mb-2">
+            <h2>Top Rated TV</h2>
+            <Link to="/tv">
+              <OutlineButton className="small">View more</OutlineButton>
+            </Link>
+          </div>
+          <MovieList category={category.tv} type={tvType.top_rated} />
         </div>
-        <MovieList category={category.tv} type={tvType.top_rated} />
-      </div>
-
       </div>
     </div>
   );

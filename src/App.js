@@ -1,13 +1,14 @@
+import { BrowserRouter, Route } from "react-router-dom";
+import { Fragment } from "react";
+
+import "./App.scss";
 import "swiper/swiper.min.css";
 import "./assets/boxicons-2.0.7/css/boxicons.css";
-import "./App.scss";
-import { Fragment } from "react";
-import { BrowserRouter, Route } from "react-router-dom";
+
+import Routes from "./config/Routes";
 
 import Header from "./components/header/Header";
 import Footer from "./components/footer/Footer";
-
-import Routes from "./config/Routes";
 
 function App() {
   return (
@@ -24,5 +25,4 @@ function App() {
     </BrowserRouter>
   );
 }
-
 export default App;

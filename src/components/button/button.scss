@@ -12,13 +12,13 @@ button {
     border-radius: $border-radius;
     padding: 0.5rem 1.8rem;
     font-weight: 600;
-    box-shadow: 0px 0px 7px 8px #ff00004d;
+    box-shadow: 0px 0px 7px 8px rgba($main-color, 0.3);
     transition: box-shadow 0.3s ease;
     position: relative;
 }
 
 .btn:hover {
-    box-shadow: 0px 0px 7px 15px #ff00004d;
+    box-shadow: 0px 0px 7px 15px rgba($main-color, 0.3);
 }
 
 .btn-outline {
@@ -26,7 +26,9 @@ button {
     background-color: transparent;
     color: $white;
     box-shadow: unset;
-    transition: color 0.3s ease, background-color 0.3s ease;
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease;
 }
 .btn-outline:hover {
     box-shadow: unset;

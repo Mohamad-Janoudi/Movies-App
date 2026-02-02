@@ -1,5 +1,3 @@
-import React from "react";
-
 import "./movie-card.scss";
 
 import { Link } from "react-router-dom";

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, Fragment } from "react";
-import { useHistory, useParams } from "react-router";
+import { useHistory, useParams } from "react-router-dom";
 
 import "./movie-grid.scss";
 
@@ -17,9 +17,14 @@ const MovieGrid = (props) => {
 
   const { keyword } = useParams();
 
-  useEffect(() => {
-    const getList = async () => {
-      let response = null;
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const getList = async () => {
+    setLoading(true);
+    setError(null);
+    let response = null;
+    try {
       if (keyword === undefined) {
         const params = {};
         switch (props.category) {
@@ -39,34 +44,47 @@ const MovieGrid = (props) => {
       }
       setItems(response.results);
       setTotalPage(response.total_pages);
-    };
+    } catch (err) {
+      console.error(err);
+      setError(err.message || "Failed to load items");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
     getList();
   }, [props.category, keyword]);
 
   const loadMore = async () => {
     let response = null;
-    if (keyword === undefined) {
-      const params = {
-        page: page + 1,
-      };
-      switch (props.category) {
-        case category.movie:
-          response = await tmdbApi.getMoviesList(movieType.upcoming, {
-            params,
-          });
-          break;
-        default:
-          response = await tmdbApi.getTvList(tvType.popular, { params });
+    try {
+      if (keyword === undefined) {
+        const params = {
+          page: page + 1,
+        };
+        switch (props.category) {
+          case category.movie:
+            response = await tmdbApi.getMoviesList(movieType.upcoming, {
+              params,
+            });
+            break;
+          default:
+            response = await tmdbApi.getTvList(tvType.popular, { params });
+        }
+      } else {
+        const params = {
+          page: page + 1,
+          query: keyword,
+        };
+        response = await tmdbApi.search(props.category, { params });
       }
-    } else {
-      const params = {
-        page: page + 1,
-        query: keyword,
-      };
-      response = await tmdbApi.search(props.category, { params });
+      setItems([...items, ...response.results]);
+      setPage(page + 1);
+    } catch (err) {
+      console.error(err);
+      setError(err.message || "Failed to load more");
     }
-    setItems([...items, ...response.results]);
-    setPage(page + 1);
   };
 
   return (
@@ -75,9 +93,20 @@ const MovieGrid = (props) => {
         <MovieSearch category={props.category} keyword={keyword} />
       </div>
       <div className="movie-grid">
-        {items.map((item, i) => (
-          <MovieCard category={props.category} item={item} key={i} />
-        ))}
+        {loading ? (
+          <div className="movie-grid__loading">Loading...</div>
+        ) : error ? (
+          <div className="movie-grid__error">
+            Error: {error}{" "}
+            <button className="btn" onClick={getList}>
+              Retry
+            </button>
+          </div>
+        ) : (
+          items.map((item) => (
+            <MovieCard category={props.category} item={item} key={item.id} />
+          ))
+        )}
       </div>
       {page < totalPage ? (
         <div className="movie-grid__loadmore">
@@ -101,18 +130,9 @@ const MovieSearch = (props) => {
     }
   }, [keyword, props.category, history]);
 
-  useEffect(() => {
-    const enterEvent = (e) => {
-      e.preventDefault();
-      if (e.keyCode === 13) {
-        goToSearch();
-      }
-    };
-    document.addEventListener("keyup", enterEvent);
-    return () => {
-      document.removeEventListener("keyup", enterEvent);
-    };
-  }, [keyword, goToSearch]);
+  // Use input-level key handler instead of document listener to avoid global side-effects
+  // The Input component now accepts onKeyUp prop and will call goToSearch when Enter is pressed
+  // (no additional effect needed here)
 
   return (
     <div className="movie-search">
@@ -121,6 +141,11 @@ const MovieSearch = (props) => {
         placeholder="Enter keyword"
         value={keyword}
         onChange={(e) => setKeyword(e.target.value)}
+        onKeyUp={(e) => {
+          if (e.key === "Enter") {
+            goToSearch();
+          }
+        }}
       />
       <Button className="small" onClick={goToSearch}>
         Search

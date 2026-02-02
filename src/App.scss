@@ -8,12 +8,14 @@
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
+
 html {
   font-size: 100%;
 
   @include tablet {
     font-size: 80%;
   }
+
   @include mobile {
     font-size: 60%;
   }
@@ -44,8 +46,19 @@ a {
 }
 
 button,
+a,
 input {
-  outline: 0;
+  &:focus-visible {
+    outline: 3px solid $main-color;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 ul {

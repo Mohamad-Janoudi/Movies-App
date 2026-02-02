@@ -30,7 +30,7 @@
 
   &.shrink {
     height: $header-shrink-height;
-    background-color: $body-bg;
+    background-color: $black;
   }
 
   &__wrap {
@@ -75,7 +75,7 @@
     }
 
     @include mobile {
-      border: 1px solid #88c33f;
+      border: 1px solid $main-color;
       border-radius: 5px;
       position: fixed;
       bottom: 0;
